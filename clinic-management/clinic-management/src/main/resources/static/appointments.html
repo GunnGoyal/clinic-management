@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Appointments</title>
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      fetch('/api/appointments')
+        .then(response => response.json())
+        .then(data => {
+          const list = document.getElementById('appointments-list');
+          data.forEach(a => {
+            const li = document.createElement('li');
+            li.textContent = a.id + ' - ' + a.status;
+            list.appendChild(li);
+          });
+        });
+    });
+  </script>
+</head>
+<body>
+  <h1>Appointments</h1>
+  <ul id="appointments-list"></ul>
+</body>
+</html>
